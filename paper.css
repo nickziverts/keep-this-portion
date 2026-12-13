@@ -1,0 +1,79 @@
+* { box-sizing: border-box }
+:root {
+  background: #281f25;
+  color-scheme: dark;
+  color: #ffe6af;
+  font: 16px Georgia, "Times New Roman", serif;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+}
+main {
+  --space: clamp(40px, 9vh, 100px);
+  width: min(92vw, calc((100vh - 2 * var(--space) - 4px) / .48));
+  width: min(92vw, calc((100svh - 2 * var(--space) - 4px) / .48));
+}
+header, footer {
+  height: var(--space);
+  display: flex;
+  align-items: center;
+}
+header { justify-content: space-between }
+h1, button, footer {
+  margin: 0;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(20px, min(3.2vw, 4vh), 38px);
+  letter-spacing: -.035em;
+}
+a, button { color: inherit; cursor: pointer }
+a:focus-visible, button:focus-visible {
+  outline: 2px solid #ff7558;
+  outline-offset: 5px;
+  z-index: 2;
+}
+.print {
+  display: flex;
+  align-items: center;
+  gap: .6em;
+  min-height: 40px;
+  font: 500 clamp(12px, 1.15vw, 16px)/1.2 system-ui, sans-serif;
+  text-decoration: none;
+}
+.print:hover, button:hover { color: #ff8864 }
+#strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  filter: drop-shadow(0 .35vw .26vw #100b0d4a) drop-shadow(0 .1vw .08vw #100b0c52);
+}
+#strip a { display: block; position: relative }
+#strip img { display: block; width: 100%; height: auto }
+#strip .taken { visibility: hidden }
+footer { justify-content: center; font-size: clamp(18px, min(2.2vw, 3vh), 28px) }
+button {
+  font: inherit;
+  background: transparent;
+  border: 0;
+  padding: 8px 16px;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  text-decoration-thickness: 1px;
+}
+.spoken { position: absolute; top: 0; left: 0; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+@media (orientation: portrait) {
+  main { width: 94vw; --space: 56px }
+}
+@media print {
+  @page { size: A4 landscape; margin: 0 }
+  :root { background: white }
+  body { width: 297mm; height: 210mm; min-height: 0 }
+  main { width: 250mm }
+  header, footer { display: none }
+  #strip { filter: none }
+  #strip img { width: 50mm; height: 120mm }
+  #strip a { outline: none }
+}
